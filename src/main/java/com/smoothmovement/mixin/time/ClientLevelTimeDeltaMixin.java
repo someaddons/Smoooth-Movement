@@ -60,16 +60,14 @@ public abstract class ClientLevelTimeDeltaMixin extends Level implements ClientL
     private boolean serversideSmoothMovement = false;
 
     protected ClientLevelTimeDeltaMixin(
-        final WritableLevelData p_270739_,
-        final ResourceKey<Level> p_270683_,
-        final RegistryAccess p_270200_,
-        final Holder<DimensionType> p_270240_,
-        final boolean p_270904_,
-        final boolean p_270470_,
-        final long p_270248_,
-        final int p_270466_)
+        final WritableLevelData levelData,
+        final ResourceKey<Level> dimension,
+        final RegistryAccess registryAccess,
+        final Holder<DimensionType> dimensionTypeRegistration,
+        final boolean isClientSide,
+        final int maxChainedNeighborUpdates)
     {
-        super(p_270739_, p_270683_, p_270200_, p_270240_, p_270904_, p_270470_, p_270248_, p_270466_);
+        super(levelData, dimension, registryAccess, dimensionTypeRegistration, isClientSide, maxChainedNeighborUpdates);
     }
 
     @Override
@@ -172,7 +170,7 @@ public abstract class ClientLevelTimeDeltaMixin extends Level implements ClientL
         smoothPacketTickInterval += (packetTimeDiffCapped - smoothPacketTickInterval) * adjustment;
 
         // Caps the interval at between 20 tps and 2 tps
-        smoothPacketTickInterval = Mth.clamp(smoothPacketTickInterval, packetTickInterval, packetTickInterval * 10);
+        smoothPacketTickInterval = Math.clamp(smoothPacketTickInterval, packetTickInterval, packetTickInterval * 10);
 
         // Calculate the slowness factor, depends on the packet receiving speed
         slownessFactor = smoothPacketTickInterval / packetTickInterval;

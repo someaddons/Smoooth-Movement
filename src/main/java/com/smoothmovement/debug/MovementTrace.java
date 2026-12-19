@@ -9,9 +9,11 @@ import com.smoothmovement.SmoothMovement;
 import com.smoothmovement.config.CommonConfiguration;
 import com.smoothmovement.time.ClientLevelDeltaTime;
 import com.smoothmovement.time.ServerTime;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
@@ -36,13 +38,13 @@ public final class MovementTrace
     public static LiteralArgumentBuilder<CommandSourceStack> command()
     {
         return Commands.literal("traceMovement")
-            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .then(Commands.literal("stop").executes(context -> stop(context.getSource())))
             .then(Commands.argument("entity", EntityArgument.entity())
                 .executes(context -> start(context.getSource(), EntityArgument.getEntity(context, "entity").getUUID(), DEFAULT_SECONDS))
-                .then(Commands.argument("seconds", IntegerArgumentType.integer(1, MAX_SECONDS))
+                .then(Commands.argument("seconds", IntegerArgument.integer(1, MAX_SECONDS))
                     .executes(context -> start(context.getSource(), EntityArgument.getEntity(context, "entity").getUUID(),
-                        IntegerArgumentType.getInteger(context, "seconds")))));
+                        IntegerArgument.getInteger(context, "seconds")))));
     }
 
     public static int start(final CommandSourceStack source, final UUID entity, final int seconds)

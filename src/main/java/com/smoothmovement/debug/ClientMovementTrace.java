@@ -1,8 +1,8 @@
 package com.smoothmovement.debug;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.smoothmovement.SmoothMovement;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.commands.arguments.UuidArgument;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -30,8 +30,8 @@ public final class ClientMovementTrace
             .then(Commands.literal("stop").executes(context -> MovementTrace.stop(context.getSource())))
             .then(Commands.argument("entity", UuidArgument.uuid())
                 .executes(context -> MovementTrace.start(context.getSource(), UuidArgument.getUuid(context, "entity"), MovementTrace.DEFAULT_SECONDS))
-                .then(Commands.argument("seconds", IntegerArgumentType.integer(1, MovementTrace.MAX_SECONDS))
+                .then(Commands.argument("seconds", IntegerArgument.integer(1, MovementTrace.MAX_SECONDS))
                     .executes(context -> MovementTrace.start(context.getSource(), UuidArgument.getUuid(context, "entity"),
-                        IntegerArgumentType.getInteger(context, "seconds"))))));
+                        IntegerArgument.getInteger(context, "seconds"))))));
     }
 }

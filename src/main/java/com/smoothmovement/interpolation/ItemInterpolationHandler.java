@@ -60,7 +60,7 @@ public class ItemInterpolationHandler implements InterpolationHandler
             && position.distanceToSqr(entity.position()) < targetPosition.distanceToSqr(entity.position())
             && deltaLevel.getSlownessFactor() > 1.001)
         {
-            lerpSteps = (int) Mth.clamp(Math.round(21 * deltaLevel.getSlownessFactor()), 2, 100);
+            lerpSteps = Math.clamp(Math.round(21 * deltaLevel.getSlownessFactor()), 2, 100);
         }
 
         targetPosition = position;
