@@ -1,12 +1,13 @@
 package com.smoothmovement;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.smoothmovement.time.ServerTime;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
 
 public class Command
@@ -16,8 +17,8 @@ public class Command
         return Commands.literal(SmoothMovement.MODID)
             .then(
                 Commands.literal("setArtificialTPS")
-                    .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                    .then(Commands.argument("tps", IntegerArgumentType.integer())
+                    .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                    .then(Commands.argument("tps", IntegerArgument.integer())
                         .executes(context ->
                         {
                             if (ServerTime.artificialLagTPS == -1)
@@ -25,7 +26,7 @@ public class Command
                                 ServerTime.artificialLagBaseMS = Math.max(0, 50 - (int) context.getSource().getLevel().getServer().getAverageTickTimeNanos());
                             }
 
-                            ServerTime.artificialLagTPS = IntegerArgumentType.getInteger(context, "tps");
+                            ServerTime.artificialLagTPS = IntegerArgument.getInteger(context, "tps");
 
                             context.getSource()
                                 .sendSystemMessage(Component.literal("Enable artifical lag for TPS:" + ServerTime.artificialLagTPS)
@@ -35,7 +36,7 @@ public class Command
                         })))
             .then(
                 Commands.literal("stopArtificialLag")
-                    .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                    .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                     .executes(context ->
                     {
                         ServerTime.artificialLagTPS = -1;

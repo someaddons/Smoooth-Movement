@@ -20,7 +20,6 @@
   "client": [
     "interpolation.InterpolationHandlerMixin",
     "item.ClientItemEntityMixin",
-    "interpolation.SteppedInterpolationDataAccessor",
     "interpolation.SteppedInterpolationHandlerMixin",
     "livingentity.ClientEntityMovementMixin",
     "nonliving.ClientMinecartMixin",

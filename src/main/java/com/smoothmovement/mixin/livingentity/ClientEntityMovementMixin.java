@@ -24,17 +24,17 @@ public abstract class ClientEntityMovementMixin extends Entity
     }
 
     @Inject(method = "lerpHeadTo", at = @At("TAIL"))
-    private void onPosLerpHead(final float yRot, final int steps, final CallbackInfo ci)
+    private void onPosLerpHead(final float yRot, final CallbackInfo ci)
     {
         if (!CommonConfiguration.config.getCommonConfig().enableLivingEntitySmoothing)
         {
             return;
         }
 
-        lerpHeadSteps = steps;
+        lerpHeadSteps = 3;
         if (level() instanceof ClientLevelDeltaTime deltaLevel)
         {
-            lerpHeadSteps = Math.clamp(Math.round(steps * deltaLevel.getSlownessFactor()), steps, steps * 10);
+            lerpHeadSteps = Math.clamp(Math.round(3 * deltaLevel.getSlownessFactor()), 3, 3 * 10);
         }
 
         if (!isAlive())

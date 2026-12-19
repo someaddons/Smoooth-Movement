@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.smoothmovement.config.CommonConfiguration;
 import com.smoothmovement.time.ServerTime;
+import net.minecraft.core.Holder;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffects;
@@ -23,6 +24,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import java.util.List;
 
 @Mixin(LivingEntity.class)
 public abstract class ServerLivingEntityMixin extends Entity
@@ -61,17 +64,17 @@ public abstract class ServerLivingEntityMixin extends Entity
         acceleration = Vec3.ZERO;
     }
 
-    @WrapOperation(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;jumpInLiquid(Lnet/minecraft/tags/TagKey;)V"))
-    private void smoothmovement$captureFluidJump(final LivingEntity entity, final TagKey<Fluid> fluid, final Operation<Void> original)
+    @WrapOperation(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;jumpInLiquid(Ljava/util/List;)V"))
+    private void smoothmovement$captureFluidJump(final LivingEntity entity, final List<Holder<Fluid>> fluidTypes, final Operation<Void> original)
     {
         if (level().isClientSide() || !ServerTime.hasLag() || !CommonConfiguration.config.getCommonConfig().enableLivingEntityLagAdjustedMovement)
         {
-            original.call(entity, fluid);
+            original.call(entity, fluidTypes);
             return;
         }
 
         final Vec3 before = getDeltaMovement();
-        original.call(entity, fluid);
+        original.call(entity, fluidTypes);
         acceleration = getDeltaMovement().subtract(before);
     }
 

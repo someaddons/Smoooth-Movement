@@ -60,7 +60,7 @@ public class ServerTime
         final double lastTickMs = tickTimes[tickCount % 100] * 1.0E-6D;
         if (lastTickMs > 50 && tickCount > 200)
         {
-            slownessFactor = (float) Mth.clamp(lastTickMs / 50, 1.0D, 10.0D);
+            slownessFactor = (float) Math.clamp(lastTickMs / 50, 1.0D, 10.0D);
 
             averageSlownessFactor = averageSlownessFactor * 0.8f + slownessFactor * 0.2f;
             extraTickTotal += slownessFactor - 1.0f;
